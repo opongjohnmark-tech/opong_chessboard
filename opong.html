@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Chess Board</title>
+    <style>
+        table {
+            width: 270px;
+            height: 270px;
+            border-collapse: collapse;
+        }
+        td {
+            width: 30px;
+            height: 30px;
+        }
+    </style>
+</head>
+<body>
+    <table id="chessboard"></table>
+
+    <script>
+        const table = document.getElementById('chessboard');
+        const rows = 8;
+        const cols = 8;
+
+        for (let i = 0; i < rows; i++) {
+            const row = document.createElement('tr');
+
+            for (let j = 0; j < cols; j++) {
+                const cell = document.createElement('td');
+
+                
+                cell.style.backgroundColor = ((i + j) % 2 === 0) ? '#FFFFFF' : '#000000';
+
+                row.appendChild(cell);
+            }
+
+            table.appendChild(row);
+        }
+    </script>
+</body>
+</html>
